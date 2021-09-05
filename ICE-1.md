@@ -216,3 +216,151 @@ _Output_ A self-driving car, also known as an autonomous vehicle (AV or auto), d
 
 ![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/9.PNG)
 
+## Feature Engineering
+
+`import pickle`
+
+`import pandas as pd`
+
+`import re`
+
+`import nltk`
+
+`from nltk.corpus import stopwords`
+
+`from nltk.stem import WordNetLemmatizer`
+
+`from sklearn.feature_extraction.text import TfidfVectorizer`
+
+`from sklearn.model_selection import train_test_split`
+
+`from sklearn.feature_selection import chi2`
+
+`import numpy as np`
+
+`with open('News_dataset.pickle', 'rb') as data:`
+    `df = pickle.load(data)`
+
+`df.head()`
+
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/10.PNG)
+
+`#visualizing news sample content`
+
+`df.loc[1]['Content']`
+
+_output_ Advanced Search See allHide authors and affiliationsEdited by Baruch Fischhoff, Carnegie Mellon University, Pittsburgh, PA, and approved November 1, 2018 (received for review April 3, 2018)Automated vehicles (AVs) already navigate US highways and those of many other nations around the world. Current questions about AVs do not now revolve around whether such technologies should or should not be implemented; they are already with us. Rather, such questions are more and more focused on how such technologies will impact evolving transportation systems, our social world, and the individuals who live within it and whether such systems ought to be fully automated or remain under some form of direct human control. More importantly, how will mobility itself change as these independent operational vehicles first share and then dominate our roadways? How will the public be kept apprised of their evolving capacities, and what will be the impact of science and the communication of scientific advance...
+
+`#Text and Character Cleaning`
+
+`# \r and \n`
+
+`df['Content_Parsed_1'] = df['Content'].str.replace("\r", " ")`
+
+`df['Content_Parsed_1'] = df['Content_Parsed_1'].str.replace("\n", " ")`
+
+`df['Content_Parsed_1'] = df['Content_Parsed_1'].str.replace("    ", " ")`
+
+
+`#" when quoting the text"`
+
+`df['Content_Parsed_1'] = df['Content_Parsed_1'].str.replace('"', '')`
+
+
+`# Lowercasing the text`
+
+`df['Content_Parsed_2'] = df['Content_Parsed_1'].str.lower()`
+
+`#getting rid of punctuation`
+
+`punctuation_signs = list("?:!.,;")`
+
+`df['Content_Parsed_3'] = df['Content_Parsed_2']`
+
+`for punct_sign in punctuation_signs:`
+    `df['Content_Parsed_3'] = df['Content_Parsed_3'].str.replace(punct_sign, '')`
+
+`df['Content_Parsed_4'] = df['Content_Parsed_3'].str.replace("'s", "")`
+
+`#Stemming and Lemmatization and `
+
+`# Downloading punkt and wordnet from NLTK`
+
+`nltk.download('punkt')`
+
+`print("------------------------------------------------------------")`
+
+`nltk.download('wordnet')`
+
+
+`# Saving the lemmatizer into an object`
+
+`wordnet_lemmatizer = WordNetLemmatizer()`
+
+`for row in range(0, nrows):`
+    
+    `# Create an empty list containing lemmatized words`
+
+    `lemmatized_list = []`
+    
+    `# Save the text and its words into an object`
+
+    `text = df.loc[row]['Content_Parsed_4']`
+
+    `text_words = text.split(" ")`
+
+    `# Iterate through every word to lemmatize`
+
+    `for word in text_words:`
+        `lemmatized_list.append(wordnet_lemmatizer.lemmatize(word, pos="v"))`
+        
+    `# Join the list`
+
+    `lemmatized_text = " ".join(lemmatized_list)`
+    
+    `# Append to the list containing the texts`
+
+    `lemmatized_text_list.append(lemmatized_text)`
+
+`df['Content_Parsed_5'] = lemmatized_text_list`
+
+`# Downloading the stop words list`
+
+`nltk.download('stopwords')`
+
+
+`# Loading the stop words in english`
+
+`stop_words = list(stopwords.words('english'))`
+
+
+`stop_words[0:10]`
+
+_Output_ ['i', 'me', 'my', 'myself', 'we', 'our', 'ours', 'ourselves', 'you', "you're"]
+
+
+`df['Content_Parsed_6'] = df['Content_Parsed_5']`
+
+`for stop_word in stop_words:`
+
+    `regex_stopword = r"\b" + stop_word + r"\b"`
+    `df['Content_Parsed_6'] = df['Content_Parsed_6'].str.replace(regex_stopword, '')`
+
+
+`#We have some dobule/triple spaces between words because of the replacements. However, it's not a problem because we'll tokenize by the spaces later.`
+
+`#As an example, we'll show an original news article and its modifications throughout the process:`
+
+df.loc[2]['Content']
+
+df.loc[2]['Content_Parsed_1']
+
+df.loc[2]['Content_Parsed_2']
+
+df.loc[2]['Content_Parsed_3']
+
+df.loc[2]['Content_Parsed_4']
+
+df.loc[2]['Content_Parsed_5']
+
+df.loc[2]['Content_Parsed_6']
