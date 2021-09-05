@@ -140,7 +140,7 @@ _Output _
 
 ![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/4.PNG)
 
-### percentage of articles in each category
+### Percentage of articles in each category
 
 `df['id'] = 1`
 
@@ -188,11 +188,13 @@ _Output _
 
 `len(df_more10k)`
 
-_Output :_ 5
+**_Output:_** 5
 
 `df_more10k['Content'].iloc[0]`
 
-_Output_ A self-driving car, also known as an autonomous vehicle (AV or auto), driverless car, or robo-car (robotic car),[1][2][3] is a vehicle that is capable of sensing its environment and moving safely with little or no human input.[4][5]Self-driving cars combine a variety of sensors to perceive their surroundings, such as radar, lidar, sonar, GPS, odometry and inertial measurement units.[1][4] Advanced control systems interpret sensory information to identify appropriate navigation paths, as well as obstacles and relevant signage.[4][6][7][8]Possible implementations of the technology include personal self-driving vehicles, shared robotaxis, connected vehicle platoons and long-distance trucking.[4] Several projects to develop a fully self-driving commercial car are in various stages of development. Waymo became the first service provider to offer robotaxi rides to the general public in a part of Phoenix, Arizona in 2020, while Tesla has said it will offer subscription-based "full self-drivin----
+**_Output_**
+
+ A self-driving car, also known as an autonomous vehicle (AV or auto), driverless car, or robo-car (robotic car),[1][2][3] is a vehicle that is capable of sensing its environment and moving safely with little or no human input.[4][5]Self-driving cars combine a variety of sensors to perceive their surroundings, such as radar, lidar, sonar, GPS, odometry and inertial measurement units.[1][4] Advanced control systems interpret sensory information to identify appropriate navigation paths, as well as obstacles and relevant signage.[4][6][7][8]Possible implementations of the technology include personal self-driving vehicles, shared robotaxis, connected vehicle platoons and long-distance trucking.[4] Several projects to develop a fully self-driving commercial car are in various stages of development. Waymo became the first service provider to offer robotaxi rides to the general public in a part of Phoenix, Arizona in 2020, while Tesla has said it will offer subscription-based "full self-drivin----
 
 `plt.figure(figsize=(12.8,6))`
 
@@ -249,7 +251,9 @@ _Output_ A self-driving car, also known as an autonomous vehicle (AV or auto), d
 
 `df.loc[1]['Content']`
 
-_output_ Advanced Search See allHide authors and affiliationsEdited by Baruch Fischhoff, Carnegie Mellon University, Pittsburgh, PA, and approved November 1, 2018 (received for review April 3, 2018)Automated vehicles (AVs) already navigate US highways and those of many other nations around the world. Current questions about AVs do not now revolve around whether such technologies should or should not be implemented; they are already with us. Rather, such questions are more and more focused on how such technologies will impact evolving transportation systems, our social world, and the individuals who live within it and whether such systems ought to be fully automated or remain under some form of direct human control. More importantly, how will mobility itself change as these independent operational vehicles first share and then dominate our roadways? How will the public be kept apprised of their evolving capacities, and what will be the impact of science and the communication of scientific advance...
+**_Output_**
+ 
+Advanced Search See allHide authors and affiliationsEdited by Baruch Fischhoff, Carnegie Mellon University, Pittsburgh, PA, and approved November 1, 2018 (received for review April 3, 2018)Automated vehicles (AVs) already navigate US highways and those of many other nations around the world. Current questions about AVs do not now revolve around whether such technologies should or should not be implemented; they are already with us. Rather, such questions are more and more focused on how such technologies will impact evolving transportation systems, our social world, and the individuals who live within it and whether such systems ought to be fully automated or remain under some form of direct human control. More importantly, how will mobility itself change as these independent operational vehicles first share and then dominate our roadways? How will the public be kept apprised of their evolving capacities, and what will be the impact of science and the communication of scientific advance...
 
 `#Text and Character Cleaning`
 
@@ -351,16 +355,265 @@ _Output_ ['i', 'me', 'my', 'myself', 'we', 'our', 'ours', 'ourselves', 'you', "y
 
 `#As an example, we'll show an original news article and its modifications throughout the process:`
 
-df.loc[2]['Content']
+`df.loc[2]['Content']`
 
-df.loc[2]['Content_Parsed_1']
+`df.loc[2]['Content_Parsed_1']`
 
-df.loc[2]['Content_Parsed_2']
+`df.loc[2]['Content_Parsed_2']`
 
-df.loc[2]['Content_Parsed_3']
+`df.loc[2]['Content_Parsed_3']`
 
-df.loc[2]['Content_Parsed_4']
+`df.loc[2]['Content_Parsed_4']`
 
-df.loc[2]['Content_Parsed_5']
+`df.loc[2]['Content_Parsed_5']`
 
-df.loc[2]['Content_Parsed_6']
+`df.loc[2]['Content_Parsed_6']`
+
+**_Output_** 
+
+
+self-driving car (sometimes call  autonomous car  driverless car)   vehicle  use  combination  sensors cameras radar  artificial intelligence (ai)  travel  destinations without  human operator  qualify  fully autonomous  vehicle must  able  navigate without human intervention   predetermine destination  roads     adapt   usecompanies develop / test autonomous cars include audi bmw ford google general motor tesla volkswagen  volvo google test involve  fleet  self-driving cars -- include toyota prii   audi tt -- navigate  140000 miles  california streets  highwaysai technologies power self-driving car systems developers  self-driving cars use vast amount  data \xa0image recognition\xa0systems along \xa0machine learning\xa0\xa0neural network  build systems   drive autonomouslythe neural network identify pattern   data   feed   machine learn algorithms  data include image  cameras  self-driving cars    neural network learn  identify traffic light tree curb pedestrians street sign   part  ....
+
+`df.head(1)`
+
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/11.PNG)
+
+`list_columns = ["File_Name", "Category", "Complete_Filename", "Content", "Content_Parsed_6"]`
+
+`df = df[list_columns]`
+
+`df = df.rename(columns={'Content_Parsed_6': 'Content_Parsed'})`
+
+`df.head()`
+
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/12.PNG)
+
+`# Label coding`
+
+`#We'll create a dictionary with the label codification:`
+
+`category_codes = {`
+    `'business': 0,`
+    `'entertainment': 1,`
+    `'politics': 2,`
+    `'sport': 3,`
+    `'tech': 4`
+`}`
+
+`# Category mapping`
+
+`df['Category_Code'] = df['Category']`
+
+`df = df.replace({'Category_Code':category_codes})`
+
+`df.head()`
+
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/13.PNG)
+
+`#Train - test split`
+
+`X_train, X_test, y_train, y_test = train_test_split(df['Content_Parsed'], `
+                                                    `df['Category_Code'], `
+                                                    `test_size=0.15, `
+                                                    `random_state=2)`
+
+``X_train.shape``
+``X_test.shape``
+
+`y_test.shape`
+
+`# Parameter election`
+
+`ngram_range = (1,2)`
+
+`max_df = 10`
+
+`min_df = 1.`
+
+`max_features = 300`
+
+`tfidf = TfidfVectorizer(encoding='utf-8',`
+                        `ngram_range=ngram_range,`
+                        `stop_words=None,`
+                        `lowercase=False,`
+                        `max_df=max_df,`
+                        `min_df=min_df,`
+                        `max_features=max_features,`
+                        `norm='l2',`
+                        `sublinear_tf=True)`
+                        
+`features_train = tfidf.fit_transform(X_train).toarray()`
+
+`labels_train = y_train`
+
+`print(features_train.shape)`
+
+`features_test = tfidf.transform(X_test).toarray()`
+
+`labels_test = y_test`
+
+`print(features_test.shape)`
+
+`from sklearn.feature_selection import chi2`
+
+`import numpy as np`
+
+`for Product, category_id in sorted(category_codes.items()):`
+    `features_chi2 = chi2(features_train, labels_train == category_id)`
+    `indices = np.argsort(features_chi2[0])`
+    `feature_names = np.array(tfidf.get_feature_names())[indices]`
+    `unigrams = [v for v in feature_names if len(v.split(' ')) == 1]`
+    `bigrams = [v for v in feature_names if len(v.split(' ')) == 2]`
+    `print("# '{}' category:".format(Product))`
+    `print("  . Most correlated unigrams:\n. {}".format('\n. '.join(unigrams[-5:])))`
+    `print("  . Most correlated bigrams:\n. {}".format('\n. '.join(bigrams[-2:])))`
+    `print("")`
+
+`bigrams`
+
+`# X_train`
+
+`with open('X_train.pickle', 'wb') as output:`
+    `pickle.dump(X_train, output)`
+    
+`# X_test    `
+
+`with open('X_test.pickle', 'wb') as output:`
+    `pickle.dump(X_test, output)`
+    
+`# y_train`
+
+`with open('y_train.pickle', 'wb') as output:`
+    `pickle.dump(y_train, output)`
+    
+`# y_test`
+
+`with open('y_test.pickle', 'wb') as output:`
+    `pickle.dump(y_test, output)`
+    
+`# df`
+
+`with open('df.pickle', 'wb') as output:`
+    `pickle.dump(df, output)`
+    
+`# features_train`
+
+`with open('features_train.pickle', 'wb') as output:`
+    `pickle.dump(features_train, output)`
+
+`# labels_train`
+
+`with open('labels_train.pickle', 'wb') as output:`
+    `pickle.dump(labels_train, output)`
+
+`# features_test`
+
+`with open('features_test.pickle', 'wb') as output:`
+    `pickle.dump(features_test, output)`
+
+`# labels_test`
+
+`with open('labels_test.pickle', 'wb') as output:`
+    `pickle.dump(labels_test, output)`
+    
+`# TF-IDF object`
+
+`with open('tfidf.pickle', 'wb') as output:`
+    `pickle.dump(tfidf, output)`
+
+## Model Fitting
+
+#### Random Forest
+
+#### First create the base model to tune
+
+`rfc = RandomForestClassifier(random_state=8)`
+
+#### Definition of the random search
+`random_search = RandomizedSearchCV(estimator=rfc,`
+                                   `param_distributions=random_grid,`
+                                   `n_iter=50,`
+                                   `scoring='accuracy',`
+                                   `cv=3, `
+                                   `verbose=1, `
+                                   `random_state=8)`
+
+`# Fit the random search model`
+`random_search.fit(features_train, labels_train)`
+
+#### Confusion Matrix
+`aux_df = df[['Category', 'Category_Code']].drop_duplicates().sort_values('Category_Code')`
+`conf_matrix = confusion_matrix(labels_test, rfc_pred)`
+`plt.figure(figsize=(12.8,6))`
+`sns.heatmap(conf_matrix, `
+            `annot=True,`
+            `xticklabels=aux_df['Category'].values, `
+            `yticklabels=aux_df['Category'].values,`
+            `cmap="Blues")`
+`plt.ylabel('Predicted')`
+`plt.xlabel('Actual')`
+`plt.title('Confusion matrix')`
+`plt.show()`
+![Matrix](https://i.imgur.com/PtPdlPR.jpg)
+
+`base_model = RandomForestClassifier(random_state = 8)`
+`base_model.fit(features_train, labels_train)`
+`accuracy_score(labels_test, base_model.predict(features_test))`
+`best_rfc.fit(features_train, labels_train)`
+`accuracy_score(labels_test, best_rfc.predict(features_test))`
+![acc](https://i.imgur.com/9pO1Fip.jpg)
+
+## KNN
+`n_neighbors = [1,2,3]`
+`param_grid = {'n_neighbors': n_neighbors}`
+
+`knnc = KNeighborsClassifier()`
+`cv_sets = ShuffleSplit(n_splits = 3, test_size = .33, random_state = 8)`
+
+`grid_search = GridSearchCV(estimator=knnc, `
+                           `param_grid=param_grid,`
+                           `scoring='accuracy',`
+                           `cv=cv_sets,`
+                           `verbose=1)`
+
+`grid_search.fit(features_train, labels_train)`
+`print("The best hyperparameters from Grid Search are:")`
+`print(grid_search.best_params_)`
+`print("")`
+`print("The mean accuracy of a model with these hyperparameters is:")`
+`print(grid_search.best_score_)`
+
+#### Training accuracy
+`print("The training accuracy is: ")`
+`print(accuracy_score(labels_train, best_knnc.predict(features_train)))`
+Output - The test accuracy is 1.00
+
+#### Test accuracy
+`print("The test accuracy is: ")`
+`print(accuracy_score(labels_test, knnc_pred))`
+
+_Output_ - The test accuracy is 1.00
+
+#### Classification report
+`print("Classification report")`
+`print(classification_report(labels_test,knnc_pred))`
+![report](https://i.imgur.com/vcCpw8l.jpg)
+
+#### Confusion Matrix
+`aux_df = df[['Category', 'Category_Code']].drop_duplicates().sort_values('Category_Code')`
+`conf_matrix = confusion_matrix(labels_test, knnc_pred)`
+`plt.figure(figsize=(12.8,6))`
+`sns.heatmap(conf_matrix, `
+            `annot=True,`
+            `xticklabels=aux_df['Category'].values, `
+            `yticklabels=aux_df['Category'].values,`
+            `cmap="Blues")`
+`plt.ylabel('Predicted')`
+`plt.xlabel('Actual')`
+`plt.title('Confusion matrix')`
+`plt.show()`
+![matrix](https://i.imgur.com/BnNtUgk.jpg)
+
+
+## We tried to perform SVM and Logisitic Regression but unable to complete the training as it requires more than one class.
+
