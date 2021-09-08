@@ -23,29 +23,39 @@
 
 `import requests`
 
-`def scrapWebPage(url):`
+`#Creating the function to scrap the web page.`
+`def scrapWebPage(url, articleType):                  `
   `response = requests.get(url)`
+
   `if response is not None:`
     `html = bs4.BeautifulSoup(response.text, 'html.parser')`
-   ` #title = html.select("#firstHeading")[0].text`
+
+    `#title = html.select("#firstHeading")[0].text`
     `paragraphs = html.select("p")`
     `articleText = ""`
     `for para in paragraphs:`
         `articleText +=  para.text.strip('\n')`
         `#print (para.text)`
+
     `# just grab the text up to contents as stated in question`
     `#intro = '\n'.join([ para.text for para in paragraphs[0:5]])`
     `#print (intro)`
-    `return articleText`
+    `data = {'category': articleType, 'content': articleText}`
+    `return data`
+
+
 
 `alllinks = []`
-`alllinks.append(scrapWebPage("https://en.wikipedia.org/wiki/Self-driving_car"))`
-`alllinks.append(scrapWebPage("https://www.pnas.org/content/116/16/7684"))`
-`alllinks.append(scrapWebPage("https://searchenterpriseai.techtarget.com/definition/driverless-car"))`
+`alllinks.append(scrapWebPage("https://www.forbes.com/sites/bernardmarr/2020/07/17/5-ways-self-driving-cars-could-make-our-world-and-our-lives-better/?sh=17181db742a3","positive"))`
+`alllinks.append(scrapWebPage("https://www.startupgrind.com/blog/5-reasons-you-should-embrace-self-driving-cars/","positive"))`
+`alllinks.append(scrapWebPage("https://www.vox.com/future-perfect/2020/2/14/21063487/self-driving-cars-autonomous-vehicles-waymo-cruise-uber","negative"))`
+`alllinks.append(scrapWebPage("https://www.iotforall.com/dangers-of-autonomous-vehicles-worldwide-adoption","negative"))`
+`alllinks.append(scrapWebPage("https://www.theatlantic.com/technology/archive/2018/12/7-arguments-against-the-autonomous-vehicle-utopia/578638/","negative"))`
+`alllinks.append(scrapWebPage("https://www.mosaic51.com/featured/11-benefits-of-self-driving-cars-how-will-your-life-improve/","positive"))`
 
-`alllinks.append(scrapWebPage("https://searchenterpriseai.techtarget.com/definition/driverless-car"))`
-`alllinks.append(scrapWebPage("https://www.synopsys.com/automotive/what-is-autonomous-car.html"))`
-`alllinks.append(scrapWebPage("https://www.which.co.uk/reviews/new-and-used-cars/article/driverless-cars-what-are-autonomous-vehicles-atNd01y1VaMn"))`
+`alllinks.append(scrapWebPage("https://www.theatlantic.com/technology/archive/2018/12/7-arguments-against-the-autonomous-vehicle-utopia/578638/","negative"))`
+`alllinks.append(scrapWebPage("https://www.motortrend.com/features/self-driving-cars-digital-divide-mobility/","positive"))`
+
 
 ``import csv  ``
 ``def savingToDataframe(alllinks):``
@@ -138,7 +148,7 @@ _Output _
     `title = "Number of articles in each category",`
 `)`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/4.PNG)
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/14.PNG)
 
 ### Percentage of articles in each category
 
@@ -170,6 +180,8 @@ _Output _
     `width=700,`
     `title = "% of articles in each category",`
 
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/15.PNG)
+
 ### News length by catogery
 
 `#displot showing the new length of the article`
@@ -178,35 +190,46 @@ _Output _
 
 `sns.distplot(df['News_length']).set_title('News length distribution');`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/5.PNG)
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/16.PNG)
 
 `#Calculating the statistics of the articles`
 
 `df['News_length'].describe()`
 
+`quantile_95 = df['News_length'].quantile(0.95)`
+
+`df_95 = df[df['News_length'] < quantile_95]`
+
+`plt.figure(figsize=(12.8,6))`
+
+`sns.distplot(df_95['News_length']).set_title('News length distribution');`
+
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/17.PNG)
+
+`plt.figure(figsize=(12.8,6))`
+
 `df_more10k = df[df['News_length'] > 10000]`
 
 `len(df_more10k)`
 
-**_Output:_** 5
+_Output :_ 
+2
 
-`df_more10k['Content'].iloc[0]`
+df_more10k['Content'].iloc[0]
 
-**_Output_**
+_Output :_
+ In the age of AI advances, self-driving cars turned out to be harder than people expected.    Finding the best ways to do good. \n  When it comes to self-driving cars, the future was supposed to be now. In 2020, you’ll be a “permanent backseat driver,” the Guardian predicted in 2015. “10 million self-driving cars will be on the road by 2020,” blared a Business Insider headline from 2016. Those declarations were accompanied by announcements from General Motors, Google’s Waymo, Toyota, and Honda that they’d be making self-driving cars by 2020. Elon Musk forecast that Tesla would do it by 2018 — and then, when that failed, by 2020. But the year is here — and the self-driving cars aren’t. Despite extraordinary efforts from many of the leading names in tech and in automaking, fully autonomous cars are still out of reach except in special trial programs. You can buy a car that will automatically brake for you when it anticipates a collision, or one that helps keep you in your lane, or even a....
 
- A self-driving car, also known as an autonomous vehicle (AV or auto), driverless car, or robo-car (robotic car),[1][2][3] is a vehicle that is capable of sensing its environment and moving safely with little or no human input.[4][5]Self-driving cars combine a variety of sensors to perceive their surroundings, such as radar, lidar, sonar, GPS, odometry and inertial measurement units.[1][4] Advanced control systems interpret sensory information to identify appropriate navigation paths, as well as obstacles and relevant signage.[4][6][7][8]Possible implementations of the technology include personal self-driving vehicles, shared robotaxis, connected vehicle platoons and long-distance trucking.[4] Several projects to develop a fully self-driving commercial car are in various stages of development. Waymo became the first service provider to offer robotaxi rides to the general public in a part of Phoenix, Arizona in 2020, while Tesla has said it will offer subscription-based "full self-drivin----
-
-`plt.figure(figsize=(12.8,6))`
 
 `sns.boxplot(data=df, x='Category', y='News_length', width=.5);`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/7.PNG)
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/18.PNG)
 
 `plt.figure(figsize=(12.8,6))`
 
 `sns.boxplot(data=df_95, x='Category', y='News_length');`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/8.PNG)
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/19.PNG)
 
 `with open('News_dataset.pickle', 'wb') as output:`
     `pickle.dump(df, output)`
@@ -216,7 +239,7 @@ _Output _
 
 `df.head()`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/9.PNG)
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/20.PNG)
 
 ## Feature Engineering
 
@@ -245,7 +268,7 @@ _Output _
 
 `df.head()`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/10.PNG)
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/21.PNG)
 
 `#visualizing news sample content`
 
@@ -253,7 +276,7 @@ _Output _
 
 **_Output_**
  
-Advanced Search See allHide authors and affiliationsEdited by Baruch Fischhoff, Carnegie Mellon University, Pittsburgh, PA, and approved November 1, 2018 (received for review April 3, 2018)Automated vehicles (AVs) already navigate US highways and those of many other nations around the world. Current questions about AVs do not now revolve around whether such technologies should or should not be implemented; they are already with us. Rather, such questions are more and more focused on how such technologies will impact evolving transportation systems, our social world, and the individuals who live within it and whether such systems ought to be fully automated or remain under some form of direct human control. More importantly, how will mobility itself change as these independent operational vehicles first share and then dominate our roadways? How will the public be kept apprised of their evolving capacities, and what will be the impact of science and the communication of scientific advance...
+2016 has been an exciting year so far for technologies that, until recently, have been confined to the world of science fiction dreams. Whether it’s 3D printing revolutionizing the Healthcare industry or the widespread commercial availability of VR technology, we’re continuing to witness amazing\xa0innovations that even just a few years ago seemed like distant possibilities at best.Another technological advancement causing widespread wonder is self-driving cars. We may not have arrived at a Jetsons-like future of flying automated vehicles just yet, but the self-driving car is getting closer and closer to becoming a widespread, viable method of transportation. And, while many are skeptical about the future of driverless and self-driving cars on the road, there’s actually a good deal of data and research to support the idea that self-driving cars may actually be better for our future.With that in mind, here are five reasons to embrace self-driving cars:It’s tough at first to wrap our min
 
 `#Text and Character Cleaning`
 
@@ -369,14 +392,10 @@ _Output_ ['i', 'me', 'my', 'myself', 'we', 'our', 'ours', 'ourselves', 'you', "y
 
 `df.loc[2]['Content_Parsed_6']`
 
-**_Output_** 
-
-
-self-driving car (sometimes call  autonomous car  driverless car)   vehicle  use  combination  sensors cameras radar  artificial intelligence (ai)  travel  destinations without  human operator  qualify  fully autonomous  vehicle must  able  navigate without human intervention   predetermine destination  roads     adapt   usecompanies develop / test autonomous cars include audi bmw ford google general motor tesla volkswagen  volvo google test involve  fleet  self-driving cars -- include toyota prii   audi tt -- navigate  140000 miles  california streets  highwaysai technologies power self-driving car systems developers  self-driving cars use vast amount  data \xa0image recognition\xa0systems along \xa0machine learning\xa0\xa0neural network  build systems   drive autonomouslythe neural network identify pattern   data   feed   machine learn algorithms  data include image  cameras  self-driving cars    neural network learn  identify traffic light tree curb pedestrians street sign   part  ....
 
 `df.head(1)`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/11.PNG)
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/22.PNG)
 
 `list_columns = ["File_Name", "Category", "Complete_Filename", "Content", "Content_Parsed_6"]`
 
@@ -386,7 +405,7 @@ self-driving car (sometimes call  autonomous car  driverless car)   vehicle  use
 
 `df.head()`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/12.PNG)
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/23.PNG)
 
 `# Label coding`
 
@@ -408,7 +427,7 @@ self-driving car (sometimes call  autonomous car  driverless car)   vehicle  use
 
 `df.head()`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/13.PNG)
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/24.PNG)
 
 `#Train - test split`
 
@@ -470,6 +489,9 @@ self-driving car (sometimes call  autonomous car  driverless car)   vehicle  use
     `print("")`
 
 `bigrams`
+
+_Output :_
+['driving cars', 'self driving', 'autonomous vehicles', 'driving car']
 
 `# X_train`
 
@@ -554,13 +576,15 @@ self-driving car (sometimes call  autonomous car  driverless car)   vehicle  use
 `plt.xlabel('Actual')`
 `plt.title('Confusion matrix')`
 `plt.show()`
-![Matrix](https://i.imgur.com/PtPdlPR.jpg)
+
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/25.PNG)
 
 `base_model = RandomForestClassifier(random_state = 8)`
 `base_model.fit(features_train, labels_train)`
 `accuracy_score(labels_test, base_model.predict(features_test))`
 `best_rfc.fit(features_train, labels_train)`
 `accuracy_score(labels_test, best_rfc.predict(features_test))`
+
 ![acc](https://i.imgur.com/9pO1Fip.jpg)
 
 ## KNN
@@ -597,7 +621,8 @@ _Output_ - The test accuracy is 1.00
 #### Classification report
 `print("Classification report")`
 `print(classification_report(labels_test,knnc_pred))`
-![report](https://i.imgur.com/vcCpw8l.jpg)
+
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/27.PNG)
 
 #### Confusion Matrix
 `aux_df = df[['Category', 'Category_Code']].drop_duplicates().sort_values('Category_Code')`
@@ -612,8 +637,137 @@ _Output_ - The test accuracy is 1.00
 `plt.xlabel('Actual')`
 `plt.title('Confusion matrix')`
 `plt.show()`
-![matrix](https://i.imgur.com/BnNtUgk.jpg)
+
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/26.PNG)
 
 
-## We tried to perform SVM and Logisitic Regression but unable to complete the training as it requires more than one class.
+`d = {`
+     `'Model': 'KNN',`
+     `'Training Set Accuracy': accuracy_score(labels_train, best_knnc.predict(features_train)),`
+     `'Test Set Accuracy': accuracy_score(labels_test, knnc_pred)`
+`}`
 
+`df_models_knnc = pd.DataFrame(d, index=[0])`
+
+`df_models_knnc`
+
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/28.PNG)
+
+
+## Support Vector Machine
+
+###Cross Validation Hyper Parameter tuning
+
+`svc_0 =svm.SVC(random_state=8)`
+
+`print('Parameters currently in use:\n')`
+`pprint(svc_0.get_params())`
+
+### Seeing best hyperparameters resulting from the Random Search
+
+`print("The best hyperparameters from Random Search are:")`
+`print(random_search.best_params_)`
+`print("")`
+`print("The mean accuracy of a model with these hyperparameters is:")`
+`print(random_search.best_score_)`
+
+_Output :_
+The best hyperparameters from Random Search are:
+{'probability': True, 'kernel': 'rbf', 'gamma': 100, 'degree': 3, 'C': 0.001}
+
+The mean accuracy of a model with these hyperparameters is:
+0.6666666666666666
+
+
+`# Training accuracy`
+`print("The training accuracy is: ")`
+`print(accuracy_score(labels_train, best_svc.predict(features_train)))`
+
+_Output _
+The training accuracy is: 
+1.0
+
+`# Test accuracy`
+`print("The test accuracy is: ")`
+`print(accuracy_score(labels_test, svc_pred))`
+
+_Output _
+The test accuracy is: 
+
+`# Classification report`
+`print("Classification report")`
+`print(classification_report(labels_test,svc_pred))`
+
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/29.PNG)
+
+`#Confusion Mtrix`
+`aux_df = df[['Category', 'Category_Code']].drop_duplicates().sort_values('Category_Code')`
+`conf_matrix = confusion_matrix(labels_test, svc_pred)`
+`plt.figure(figsize=(12.8,6))`
+`sns.heatmap(conf_matrix, `
+            `annot=True,`
+            `xticklabels=aux_df['Category'].values, `
+            `yticklabels=aux_df['Category'].values,`
+            `cmap="Blues")`
+`plt.ylabel('Predicted')`
+`plt.xlabel('Actual')`
+`plt.title('Confusion matrix')`
+`plt.show()`
+
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/30.PNG)
+
+`base_model = svm.SVC(random_state = 8)`
+`base_model.fit(features_train, labels_train)`
+`accuracy_score(labels_test, base_model.predict(features_test))`
+
+_Output :_
+0.5
+
+`best_svc.fit(features_train, labels_train)`
+`accuracy_score(labels_test, best_svc.predict(features_test))`
+
+_Output :_
+1.0
+
+`d = {`
+     `'Model': 'SVM',`
+     `'Training Set Accuracy': accuracy_score(labels_train, best_svc.predict(features_train)),`
+     `'Test Set Accuracy': accuracy_score(labels_test, svc_pred)`
+`}`
+
+`df_models_svc = pd.DataFrame(d, index=[0])`
+
+`df_models_svc`
+
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/31.PNG)
+
+## Best Model Selection
+
+`path_pickles = ""`
+
+`list_pickles = [`
+    `"df_models_knnc.pickle",`
+    `"df_models_rfc.pickle",`
+    `"df_models_svc.pickle"`
+`]`
+
+`df_summary = pd.DataFrame()`
+
+`for pickle_ in list_pickles:`
+    
+    `path = path_pickles + pickle_`
+    
+    `with open(path, 'rb') as data:`
+        `df = pickle.load(data)`
+
+    `df_summary = df_summary.append(df)`
+
+`df_summary = df_summary.reset_index().drop('index', axis=1)`
+
+`df_summary`
+
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/32.PNG)
+
+`df_summary.sort_values('Test Set Accuracy', ascending=False)`
+
+![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/33.PNG)
