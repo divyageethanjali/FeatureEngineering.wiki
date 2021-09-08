@@ -694,13 +694,16 @@ The training accuracy is:
 _Output _
 The test accuracy is: 
 
-`# Classification report`
+
+**### Classification report**
+
 `print("Classification report")`
 `print(classification_report(labels_test,svc_pred))`
 
 ![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/29.PNG)
 
-`#Confusion Mtrix`
+**### Confusion Matrix**
+
 `aux_df = df[['Category', 'Category_Code']].drop_duplicates().sort_values('Category_Code')`
 `conf_matrix = confusion_matrix(labels_test, svc_pred)`
 `plt.figure(figsize=(12.8,6))`
